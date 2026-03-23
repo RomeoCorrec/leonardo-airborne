@@ -1,0 +1,14 @@
+# configs/dataset.yaml
+path: datasets/yolo
+train: images/train
+val:   images/val
+
+nc: 7
+names:
+  0: Aircraft
+  1: Drone
+  2: GroundVehicle
+  3: Helicopter
+  4: Human
+  5: Obstacle
+  6: Ship
