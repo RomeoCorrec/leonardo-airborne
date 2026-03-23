@@ -1,0 +1,23 @@
+# Data — ne pas commiter
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.env
+.venv/
+venv/
+
+# Runs / checkpoints
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
