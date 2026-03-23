@@ -28,7 +28,11 @@ def clip_bbox(x1: float, y1: float, x2: float, y2: float) -> Tuple[float, float,
 
 
 def find_best_threshold(preds_by_image, gt_by_image, grid=None):
-    """Grid search for best confidence threshold maximizing OpenImagesAP."""
+    """Grid search for best confidence threshold maximizing OpenImagesAP.
+
+    When multiple thresholds achieve the same best score, returns the highest
+    (most conservative) threshold to minimise false positives at inference time.
+    """
     from src.evaluate import compute_openimages_ap
     if grid is None:
         grid = list(np.arange(0.05, 0.75, 0.05))
@@ -37,4 +41,6 @@ def find_best_threshold(preds_by_image, gt_by_image, grid=None):
         score = compute_openimages_ap(preds_by_image, gt_by_image, conf_threshold=thresh)
         if score > best_score:
             best_score, best_thresh = score, thresh
+        elif score == best_score:
+            best_thresh = thresh
     return best_thresh, best_score

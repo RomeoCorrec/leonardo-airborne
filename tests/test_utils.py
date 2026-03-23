@@ -22,3 +22,16 @@ def test_clip_bbox_clamps():
 
 def test_clip_bbox_valid_passthrough():
     assert clip_bbox(0.1, 0.2, 0.3, 0.4) == (0.1, 0.2, 0.3, 0.4)
+
+
+from src.utils import find_best_threshold
+
+def test_find_best_threshold():
+    gt = {"img1": [{"class": "Human", "x1": 0.1, "y1": 0.2, "x2": 0.3, "y2": 0.4}]}
+    preds = {"img1": [
+        {"class": "Human", "conf": 0.6, "x1": 0.1, "y1": 0.2, "x2": 0.3, "y2": 0.4},
+        {"class": "Drone", "conf": 0.2, "x1": 0.8, "y1": 0.8, "x2": 0.9, "y2": 0.9},
+    ]}
+    best_thresh, best_score = find_best_threshold(preds, gt)
+    assert best_score == 1.0
+    assert best_thresh >= 0.25
