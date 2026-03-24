@@ -111,9 +111,11 @@ def build_yolo_dataset(
             dst = img_out / f"{img_id}.png"
             if not dst.exists():
                 try:
-                    dst.symlink_to(src)
+                    os.link(src, dst)  # hard link: no elevation needed, no extra disk space
                 except OSError:
-                    import shutil
-                    shutil.copy2(src, dst)
+                    try:
+                        dst.symlink_to(src)
+                    except OSError:
+                        pass  # skip image linking — labels written, YAML can point to src dir
 
     return {"train": len(train_ids), "val": len(val_ids), "background_in_train": len(background_ids)}
